@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  ros_bridge:
+    build:
+      context: ./bridge
+    container_name: ros_bridge
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      - ROS_DOMAIN_ID=0
+      - ROS_MASTER_URI=http://localhost:11311
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+    # bridge sobe primeiro
+
+  ros2_node:
+    build:
+      context: ./ros2_node
+    container_name: ros2_node
+    network_mode: host
+    stdin_open: true
+    tty: true
+    environment:
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+    depends_on:
+      - ros_bridge
