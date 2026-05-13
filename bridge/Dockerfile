@@ -20,6 +20,10 @@ RUN sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main"
         python3-rosinstall \
     && rm -rf /var/lib/apt/lists/*
 
+# --- ROS 1 rosserial-python
+RUN apt-get update \
+    && apt-get install ros-noetic-rosserial-python
+
 # --- ROS 2 Foxy ---
 RUN curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
     -o /usr/share/keyrings/ros-archive-keyring.gpg \
